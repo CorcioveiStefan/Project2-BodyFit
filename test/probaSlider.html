@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Responsive Box Slider</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: sans-serif;
+      background: #111;
+      color: white;
+    }
+
+    .wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      gap: 12px;
+    }
+
+    button {
+      height: 33px;
+      font-size: 33px;
+      cursor: pointer;
+    }
+
+    .container {
+      display: flex;
+      overflow: hidden;
+      width: calc(291px * 3 + 32px);
+      /* default 3 boxes + gap */
+      max-width: 100%;
+    }
+
+    .slider {
+      display: flex;
+      transition: transform 0.5s ease-in-out;
+      gap: 16px;
+    }
+
+    .box {
+      flex: 0 0 291px;
+      height: 291px;
+      background: #333;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      border-radius: 8px;
+    }
+
+    @media (max-width: 1200px) {
+      .container {
+        width: calc(291px * 2 + 16px);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        width: 291px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrapper">
+    <button id="P">P</button>
+    <div class="container">
+      <div class="slider" id="slider">
+        <div class="box">Box 1</div>
+        <div class="box">Box 2</div>
+        <div class="box">Box 3</div>
+        <div class="box">Box 4</div>
+        <div class="box">Box 5</div>
+      </div>
+    </div>
+    <button id="N">N</button>
+  </div>
+
+  <script>
+    const slider = document.getElementById('slider');
+    const boxes = document.querySelectorAll('.box');
+    const prevBtn = document.getElementById('P');
+    const nextBtn = document.getElementById('N');
+    let index = 0;
+
+    function updateSlider() {
+      const offset = index * (291 + 16); // box width + gap
+      slider.style.transform = `translateX(-${offset}px)`;
+    }
+
+    nextBtn.addEventListener('click', () => {
+      index = (index + 1) % boxes.length;
+      updateSlider();
+    });
+
+    prevBtn.addEventListener('click', () => {
+      index = (index - 1 + boxes.length) % boxes.length;
+      updateSlider();
+    });
+
+    window.addEventListener('resize', updateSlider);
+    updateSlider();
+  </script>
+</body>
+
+</html>

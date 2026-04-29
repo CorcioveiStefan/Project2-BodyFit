@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wave Morph Example</title>
+  <style>
+    body {
+      margin: 0;
+      background: #001220;
+    }
+
+    svg {
+      width: 100vw;
+      height: 100vh;
+      display: block;
+    }
+  </style>
+</head>
+
+<body>
+
+  <svg viewBox="0 0 960 300" xmlns="http://www.w3.org/2000/svg">
+    <path id="wave" fill="#0099ff" d="M0,100 C200,150 400,50 600,100 C800,150 960,100 960,100 L960,300 L0,300 Z" />
+    <path id="wave2" d="M0,120 C200,70 400,180 600,130 C800,80 960,130 960,130 L960,300 L0,300 Z"
+      style="display:none" />
+    <path id="wave3" d="M0,90 C200,140 400,60 600,110 C800,160 960,90 960,90 L960,300 L0,300 Z" style="display:none" />
+  </svg>
+
+
+  <!-- GSAP core -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <!-- MorphSVG Plugin -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/MorphSVGPlugin.min.js"></script>
+  <script>
+    const paths = ["#wave2", "#wave3"];
+    const wave = document.querySelector("#wave");
+
+    function morphToRandom() {
+      const next = document.querySelector(paths[Math.floor(Math.random() * paths.length)]);
+      gsap.to(wave, {
+        duration: 1,
+        attr: { d: next.getAttribute("d") },
+        ease: "power1.inOut",
+        onComplete: () => setTimeout(morphToRandom, 100)
+      });
+    }
+
+    morphToRandom();
+  </script>
+
+</body>
+
+</html>

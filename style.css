@@ -1,0 +1,526 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Orbitron", sans-serif;
+}
+body {
+  position: relative;
+}
+
+p {
+  font-family: "Courier New", Courier, monospace;
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100vh;
+  background-image: url("Assets/main-cover.jpg"); /* Background image */
+  background-size: cover; /* Ensure the image covers the whole container */
+  background-position: center 75%; /* Optional: positions the image in the center */
+  background-blend-mode: overlay; /* Optional: for blending the color and image */
+  background-color: rgba(0, 0, 0, 0.4); /* Semi-transparent black overlay */
+  background-attachment: fixed;
+}
+main .title h1 {
+  color: #fff;
+  line-height: clamp(36px, 10vw, 48px);
+  letter-spacing: clamp(1px, 10vw, 5px);
+  font-weight: 900;
+  font-size: clamp(33px, 5vw, 42px);
+  text-shadow: -1px -1px 0 black, 1px -1px 0 black, -1px 1px 0 black, 1px 1px 0 black;
+}
+
+main .title {
+  max-width: 700px;
+  text-align: center;
+  margin: 0 auto;
+  padding: 28vh 54px 0;
+}
+.marquee {
+  display: flex;
+  align-items: center;
+  height: 50px;
+  width: 100%;
+  background-color: #2c6145;
+  overflow: hidden;
+  box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.3), 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.message-container {
+  display: flex;
+  align-items: center;
+  white-space: nowrap; /* Ensure messages stay on a single line */
+  animation: scrollMessages 45s linear infinite; /* Controls the speed of the scroll */
+}
+
+.message {
+  color: #ffffff;
+  background-color: #2c6145;
+  padding-right: 24px;
+  font-size: 18px;
+  letter-spacing: 3px;
+  font-weight: 400;
+  z-index: 9;
+}
+
+@keyframes scrollMessages {
+  0% {
+    transform: translateX(100%); /* Start from the leftmost position */
+  }
+  100% {
+    transform: translateX(-100%); /* Move the entire container to the left */
+  }
+}
+
+.S1 {
+  background: url("Assets/layered-peaks-haikei\ \(3\).svg"), #2c6145;
+  background-size: calc(60% + (40vw - 40%)) auto;
+  background-position: center top;
+  background-repeat: no-repeat;
+}
+
+.titleSecOne {
+  max-width: 700px;
+  text-align: center;
+  padding: 72px 0 54px;
+  margin: 0 auto;
+}
+
+.S1 h2 {
+  color: white;
+  letter-spacing: 1px;
+  font-weight: 600;
+  line-height: clamp(2.7rem, 5vh, 3.1rem);
+  font-size: clamp(1.5rem, 5vw, 1.8rem);
+  text-shadow: -1px -1px 0 black, 1px -1px 0 black, -1px 1px 0 black, 1px 1px 0 black;
+}
+.titleTwoSecOne {
+  max-width: 700px;
+  text-align: center;
+  margin: 0 auto;
+  padding-top: 6vh;
+}
+
+.boxContainerSecOne {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  color: white;
+  padding: 54px 54px 54px 54px;
+}
+.containerSecOne {
+  display: flex;
+  overflow: hidden;
+  width: calc(291px * 3 + 32px);
+  /* default 3 boxes + gap */
+  max-width: 100%;
+}
+
+.sliderSecOne {
+  display: flex;
+  transition: transform 0.5s ease-in-out;
+  gap: 16px;
+  height: 293px;
+}
+.boxContainerSecOne .boxSecOne {
+  background: linear-gradient(180deg, rgb(35, 31, 32), black, rgb(35, 31, 32));
+  padding: 18px;
+  text-align: right;
+  margin: 0 auto;
+  width: 291px;
+  height: 290px;
+  border: 1px solid grey;
+  border-radius: 15px;
+}
+.boxContainerSecOne .boxSecOne img {
+  width: 60px;
+  height: auto;
+  float: left;
+  margin-right: 12px;
+  margin-bottom: 12px;
+}
+.boxSecOne p {
+  font-size: 15px;
+  letter-spacing: 1px;
+}
+.boxSecOne h3 {
+  padding-bottom: 45px;
+  font-size: 18px;
+  letter-spacing: 3px;
+}
+
+@media (max-width: 1200px) {
+  .containerSecOne {
+    width: calc(291px * 2 + 16px);
+  }
+}
+
+@media (max-width: 804px) {
+  .containerSecOne {
+    width: 291px;
+  }
+}
+#prevSecOne,
+#nextSecOne {
+  cursor: pointer;
+  background-color: transparent;
+  border: none;
+}
+
+#prevSecOne img,
+#nextSecOne img {
+  width: 24px;
+  height: auto;
+}
+
+.coverContainerSecOne {
+  width: 100%;
+  padding: 54px;
+}
+.coverSecOne {
+  width: 100%;
+  height: 33vh;
+  background: url("Assets/1600w-ve8b_T-bj78.webp");
+  background-position: left top;
+  border-radius: 15px;
+  border: 1px solid grey;
+}
+
+.descriptionSecOne p {
+  color: white;
+  padding: 0 54px 54px;
+  text-align: center;
+  font-size: 15px;
+  letter-spacing: 1px;
+}
+
+.descriptionSecOne a {
+  color: #fee548;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  font-family: "Courier New", Courier, monospace;
+  text-decoration: none;
+}
+
+.section-two {
+  background: url("Assets/layered-peaks-haikei\ \(5\).svg"), #1e1e1e;
+  background-size: 100% auto;
+  background-position: center top;
+  background-repeat: no-repeat;
+}
+
+.titleSecTwo {
+  max-width: 700px;
+  text-align: center;
+  margin: 0 auto;
+  padding: 72px 0 54px;
+}
+
+.section-two h2 {
+  color: white;
+  letter-spacing: 1px;
+  font-weight: 600;
+  line-height: clamp(2.7rem, 5vh, 3.1rem);
+  font-size: clamp(1.5rem, 5vw, 1.8rem);
+  text-shadow: -2px -2px 0 black, 2px -2px 0 black, -2px 2px 0 black, 2px 2px 0 black;
+}
+
+.boxContainerSecTwo {
+  margin: 0 54px;
+  height: 30vh;
+  border-radius: 15px;
+}
+
+.section-three {
+  background: url("Assets/layered-peaks-haikei\ \(6\).svg"), #2c6145;
+  background-size: 100% auto;
+  background-position: center top;
+  background-repeat: no-repeat;
+  width: 100%;
+}
+
+@media (max-width: 768px) {
+  main .title {
+    padding: 28vh 24px 0;
+  }
+  .titleSecOne {
+    padding: 24vh 24px 0;
+  }
+  .boxContainerSecOne {
+    padding: 54px 0px;
+  }
+
+  .coverContainerSecOne {
+    padding: 54px 24px;
+  }
+  .descriptionSecOne p {
+    padding: 0 24px 54px;
+  }
+}
+
+.slider img:not(img:first-child) {
+  display: none;
+}
+
+.banner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  padding-bottom: 24px;
+}
+
+.slider {
+  position: relative;
+  width: 100%;
+  min-height: 360px;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+}
+
+.slider .GALERIE-IMG {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0 24px;
+}
+
+.slider .GALERIE-IMG.active {
+  opacity: 1;
+  z-index: 1;
+}
+
+.slider .GALERIE-IMG img {
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: 15px;
+  border: 1px solid grey;
+  object-fit: contain;
+}
+
+.arrows {
+  display: flex;
+  max-width: 360px;
+  gap: 24px;
+}
+
+.arrows button {
+  cursor: pointer;
+  background-color: transparent;
+  border: none;
+}
+
+.arrows button img {
+  width: 24px;
+  height: auto;
+}
+
+.titleSecThree {
+  max-width: 700px;
+  text-align: center;
+  margin: 0 auto;
+  padding: 54px;
+}
+
+.titleSecThree h2 {
+  color: white;
+  letter-spacing: 1px;
+  font-weight: 600;
+  line-height: clamp(2.7rem, 5vh, 3.1rem);
+  font-size: clamp(1.5rem, 5vw, 1.8rem);
+  text-shadow: -1px -1px 0 black, 1px -1px 0 black, -1px 1px 0 black, 1px 1px 0 black;
+}
+
+.boxContainerSecThree {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  color: white;
+  padding: 54px 54px 54px 54px;
+}
+.containerSecThree {
+  display: flex;
+  overflow: hidden;
+  width: calc(291px * 3 + 32px);
+  /* default 3 boxes + gap */
+  max-width: 100%;
+}
+
+.sliderSecThree {
+  display: flex;
+  transition: transform 0.5s ease-in-out;
+  gap: 16px;
+  height: 293px;
+}
+.boxContainerSecThree .boxSecThree {
+  position: relative;
+  background: linear-gradient(180deg, rgb(35, 31, 32), black, rgb(35, 31, 32));
+  padding: 18px;
+  text-align: center;
+  margin: 0 auto;
+  width: 291px;
+  height: 290px;
+  border-radius: 15px;
+  border: 1px solid gray;
+}
+.boxSecThree p {
+  font-size: 15px;
+  letter-spacing: 1px;
+  padding-bottom: 36px;
+}
+.boxSecThree h3 {
+  color: #fee548;
+  padding-top: 18px;
+  padding-bottom: 45px;
+  font-size: 18px;
+  letter-spacing: 3px;
+}
+
+.boxSecThree button {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 6px 9px;
+  border-radius: 15px;
+  border: 1px solid grey;
+  background-color: rgb(35, 31, 32);
+  color: white;
+  cursor: pointer;
+}
+
+@media (max-width: 1200px) {
+  .containerSecThree {
+    width: calc(291px * 2 + 16px);
+  }
+}
+
+@media (max-width: 804px) {
+  .containerSecThree {
+    width: 291px;
+  }
+}
+#prevSecThree,
+#nextSecThree {
+  cursor: pointer;
+  background-color: transparent;
+  border: none;
+}
+
+#prevSecThree img,
+#nextSecThree img {
+  width: 24px;
+  height: auto;
+}
+
+@media (max-width: 768px) {
+  .boxContainerSecThree {
+    padding: 54px 0px;
+  }
+}
+
+.section-four {
+  background-color: #2c6145;
+}
+
+.titleSecFour {
+  max-width: 700px;
+  text-align: center;
+  margin: 0 auto;
+  padding: 54px;
+}
+
+.titleSecFour h2 {
+  color: white;
+  letter-spacing: 1px;
+  font-weight: 600;
+  line-height: clamp(2.7rem, 5vh, 3.1rem);
+  font-size: clamp(1.5rem, 5vw, 1.8rem);
+  text-shadow: -1px -1px 0 black, 1px -1px 0 black, -1px 1px 0 black, 1px 1px 0 black;
+}
+
+.coverContainerSecFour {
+  width: 100%;
+  padding: 54px;
+}
+
+@media (max-width: 768px) {
+  .coverContainerSecFour {
+    padding: 54px 24px;
+  }
+}
+#map {
+  width: 100%;
+  height: 33vh;
+  border-radius: 15px;
+  border: 1px solid white;
+  z-index: 1;
+}
+
+#S4Tel {
+  padding: 0 24px 18px;
+  font-size: 18px;
+  letter-spacing: 1px;
+  font-weight: 800;
+  color: white;
+  text-align: center;
+}
+#S4Email {
+  padding: 0 24px 54px;
+  font-size: 18px;
+  letter-spacing: 1px;
+  font-weight: 800;
+  color: white;
+  text-align: center;
+}
+#adress {
+  font-size: 18px;
+  letter-spacing: 1px;
+  padding: 0 0 18px 0;
+  font-weight: 800;
+  color: #fff;
+  text-align: center;
+}
+
+footer {
+  position: relative;
+  background: linear-gradient(180deg, rgb(35, 31, 32), black, rgb(35, 31, 32));
+  width: 100%;
+  border-top: 1px solid #fee548;
+}
+
+footer p {
+  color: #fff;
+  text-align: center;
+  z-index: 2;
+}
+
+footer #program {
+  font-size: 18px;
+  letter-spacing: 1px;
+  padding-top: 54px;
+  padding-bottom: 9px;
+  font-weight: 800;
+}
+
+footer #programLV {
+  padding-bottom: 6px;
+}
+footer #programW {
+  padding-bottom: 18px;
+}
+
+footer #copyright {
+  padding-bottom: 36px;
+}
